@@ -1,0 +1,36 @@
+model:
+  provider: openrouter
+  default: deepseek/deepseek-v4.1-flash-1017
+timezone: Europe/Dublin
+fallback_providers:
+- provider: deepseek
+  model: deepseek-flash
+- provider: openrouter
+  model: z-ai/glm-5.3
+auxiliary:
+  vision:
+    provider: openrouter
+    model: deepseek/deepseek-v4.1-flash-1017
+    fallback_chain:
+    - provider: openrouter
+      model: nvidia/nemotron-3.5-super-vl:free
+  compression:
+    provider: openrouter
+    model: deepseek/deepseek-v4.1-flash-1017
+  title_generation:
+    provider: openrouter
+    model: deepseek/deepseek-v4.1-flash-1017
+stt:
+  enabled: true
+  echo_transcripts: true
+  provider: local
+  language: en
+  prompt: Kubernetes, kubectl, kubelet, etcd, Helm, Terraform, Ansible, Docker, Prometheus,
+    Grafana, Loki, Jenkins, GitHub Actions, ArgoCD, AWS, EC2, S3, IAM, VPC, EKS, SLO,
+    SLI, SLA, error budget, MTTR, postmortem, Nginx, systemd, iptables, DNS, TCP
+  local:
+    model: small
+    unload_after_idle_seconds: 600
+terminal:
+  env_passthrough:
+  - CALLMEBOT_TELEGRAM_USER

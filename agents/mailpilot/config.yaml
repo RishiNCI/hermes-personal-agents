@@ -1,0 +1,24 @@
+plugins:
+  enabled:
+  - venice
+  disabled: []
+model:
+  provider: venice
+  default: deepseek-v4-1-flash-1017
+timezone: Europe/Dublin
+fallback_providers:
+- provider: venice
+  model: z-ai-glm-5-3-flash
+auxiliary:
+  compression:
+    provider: venice
+    model: deepseek-v4-1-flash-1017
+  title_generation:
+    provider: venice
+    model: deepseek-v4-1-flash-1017
+  vision:
+    provider: venice
+    model: deepseek-v4-1-flash-1017
+terminal:
+  env_passthrough:
+  - GMAIL_APP_PASSWORD

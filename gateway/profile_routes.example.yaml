@@ -1,0 +1,24 @@
+# Add under `gateway:` in the default profile's ~/.hermes/config.yaml
+gateway:
+  multiplex_profiles: true
+  profile_routes:
+    - name: opsmentor-thread
+      platform: discord
+      guild_id: "<DISCORD_GUILD_ID>"
+      chat_id: "<OPSMENTOR_THREAD_ID>"
+      profile: devops
+    - name: mailpilot-thread
+      platform: discord
+      guild_id: "<DISCORD_GUILD_ID>"
+      chat_id: "<MAILPILOT_THREAD_ID>"
+      profile: mail
+    - name: jobhunter-thread
+      platform: discord
+      guild_id: "<DISCORD_GUILD_ID>"
+      chat_id: "<JOBHUNTER_THREAD_ID>"
+      profile: jobs
+    - name: mailpilot-whatsapp          # a WhatsApp group on NutriCoach's link, answered by MailPilot
+      platform: whatsapp
+      bot_profile: nutri
+      chat_id: "<WHATSAPP_GROUP_JID>"
+      profile: mail

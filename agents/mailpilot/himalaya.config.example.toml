@@ -1,0 +1,15 @@
+[accounts.gmail]
+email = "you@example.com"
+display-name = "<YOUR_FULL_NAME>"
+default = true
+backend.type = "imap"
+backend.host = "imap.gmail.com"
+backend.port = 993
+backend.encryption.type = "tls"
+backend.login = "you@example.com"
+backend.auth.type = "password"
+backend.auth.cmd = "sh -c 'grep ^GMAIL_APP_PASSWORD= /root/.hermes/profiles/mail/.env | cut -d= -f2'"
+folder.aliases.inbox = "INBOX"
+folder.aliases.sent = "[Gmail]/Sent Mail"
+folder.aliases.drafts = "[Gmail]/Drafts"
+folder.aliases.trash = "[Gmail]/Trash"

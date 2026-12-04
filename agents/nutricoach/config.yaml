@@ -1,0 +1,48 @@
+model:
+  provider: openrouter
+  default: deepseek/deepseek-v4.1-flash-1017
+timezone: Europe/Dublin
+auxiliary:
+  vision:
+    provider: openrouter
+    model: deepseek/deepseek-v4.1-flash-1017
+    fallback_chain:
+    - provider: openrouter
+      model: nvidia/nemotron-3.5-super-vl:free
+  compression:
+    provider: openrouter
+    model: deepseek/deepseek-v4.1-flash-1017
+  title_generation:
+    provider: openrouter
+    model: deepseek/deepseek-v4.1-flash-1017
+fallback_providers:
+- provider: deepseek
+  model: deepseek-flash
+- provider: openrouter
+  model: z-ai/glm-5.3
+stt:
+  enabled: true
+  echo_transcripts: true
+  provider: local
+  language: en
+  prompt: roti, chapati, paneer, dal, rajma, chole, poha, upma, idli, dosa, biryani,
+    skyr, Greek yogurt, cottage cheese, whey, oats, basmati rice, chicken breast,
+    salmon, tuna, cod, hummus, Tesco, Lidl, grams, kcal, protein shake
+  local:
+    model: small
+    unload_after_idle_seconds: 600
+whatsapp:
+  reply_prefix: ''
+  unauthorized_dm_behavior: ignore
+  group_policy: allowlist
+  group_allow_from:
+  - <WHATSAPP_GROUP_JID>
+  require_mention: false
+  dm_policy: allowlist
+  send_read_receipts: false
+unauthorized_dm_behavior: ignore
+platforms:
+  whatsapp:
+    extra:
+      dm_policy: allowlist
+      unauthorized_dm_behavior: ignore

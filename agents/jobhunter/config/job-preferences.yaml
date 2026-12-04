@@ -1,0 +1,11 @@
+target_roles: [Site Reliability Engineer, DevOps Engineer, Cloud Engineer, Cloud Infrastructure Engineer, Platform Engineer, Platform Support Engineer,
+  Application Support Engineer, Production Support Engineer, Production Specialist, Technical Support Engineer, L2/L3 Support Engineer,
+  Cloud Support Engineer, Infrastructure Support Engineer, Systems Engineer, IT Operations Engineer, Middleware Support Engineer,
+  Technical Operations Engineer, Forward Deployed Engineer]
+locations: {priority: [Dublin], also: [Cork, Galway, Limerick, Athlone, Remote - Ireland, Remote - EMEA]}
+work_arrangement: {preferred: [hybrid, remote], onsite_ok: true}
+seniority: {experience_years: "4+", good_fit: [mid-level, "Engineer II/III", some Senior roles], stretch: [Senior], skip: [Staff, Principal, Director, Manager of managers]}
+salary: informational_only
+shortlist_threshold: 75
+max_tailored_per_run: 3
+cv_pages: 1

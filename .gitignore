@@ -1,0 +1,14 @@
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc
+# personal data never belongs here
+*.docx
+*.pdf
+food-log.csv
+weight-log.csv
+job-tracker.csv
+master-cv.md
+voice.md
+contacts.md
