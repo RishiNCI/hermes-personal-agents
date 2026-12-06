@@ -51,20 +51,6 @@ $H -p devops cron create '0 15 * * 6' \
   --no-wrap-response \
   'Saturday mock interview. Read state.md and interviews/. If onboarding is incomplete, reply only [SILENT]. Otherwise invite him to a 30–40 minute mock interview for his target role and level, explain the format in 3 lines, and ask the FIRST question only (realistic, matched to what he has studied so far plus one stretch question later). Voice-note answers welcome.'
 
-$H -p devops cron create '5 9 * * *' \
-  --name 'Study call (morning)' \
-  --timezone Europe/Dublin \
-  --deliver "discord:$OPSMENTOR_THREAD_ID" \
-  --script study_call.py \
-  --no-agent
-
-$H -p devops cron create '0 19 * * *' \
-  --name 'Study call (evening)' \
-  --timezone Europe/Dublin \
-  --deliver "discord:$OPSMENTOR_THREAD_ID" \
-  --script study_call.py \
-  --no-agent
-
 # ---- profile: mail
 $H -p mail cron create '*/30 8-22 * * *' \
   --name 'Inbox check' \
@@ -92,3 +78,9 @@ $H -p jobs cron create '0 21 * * *' \
   --no-wrap-response \
   'Daily job-search summary. Check Gmail with himalaya (always read with -p) in INBOX, Jobs/Applications, Jobs/Interviews and Jobs/Assessments for replies related to employers in applications/job-tracker.csv and update statuses. Then send a short summary: interviews/assessments (top, bold), new replies, applications waiting on him to apply, follow-ups due (submitted 7+ days ago with no reply: include a short ready-to-send follow-up draft), and today'"'"'s funnel numbers. If nothing changed and nothing is due, reply only [SILENT].'
 
+$H -p devops cron create '0,30 8-22 * * *' \
+  --name 'Study call (roster-aware)' \
+  --timezone Europe/Dublin \
+  --deliver "discord:$OPSMENTOR_THREAD_ID" \
+  --script study_call.py \
+  --no-agent

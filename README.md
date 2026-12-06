@@ -39,7 +39,8 @@ agents/<name>/scripts/         cron gate scripts and helpers
 agents/jobhunter/skill/        job-search-agent skill (3-pass ATS → rebuild → humanize)
 gateway/                       profile routes example, WhatsApp→group relay
 setup/install.sh               tools: Hermes, himalaya v1.2, LibreOffice, Docker, kind, …
-setup/crons.sh                 recreates all 11 scheduled jobs
+setup/crons.sh                 recreates all scheduled jobs
+setup/hardening.sh             fail2ban + nightly backups (systemd timer, 14 days kept)
 docs/setup.md                  step-by-step install
 docs/lessons-learned.md        gotchas that cost hours
 ```

@@ -14,6 +14,10 @@ Things that broke, and the fix.
 * `template reply` can leave `To:` empty; fill it from Reply-To/From.
 * Draft listing order isn't "newest first". Only delete a draft you've verified by exact subject plus a unique marker.
 
+**Monitoring**
+* A gate script that crashes can still be recorded as a successful run. MailPilot failed to log in to Gmail for a day while every run showed "ok". Gate scripts now turn a failure into a single alert (rate-limited to once per 12 hours) instead of exiting quietly.
+* Revoked Gmail app passwords fail with `AUTHENTICATIONFAILED / Invalid credentials`; changing your Google password revokes them all.
+
 **Agents and models**
 * AI-sounding drafts (em dashes, "genuinely", "flag up front", parroting the sender) are best stopped by a **linter the save path enforces**, not by prompt rules alone.
 * Script-gated crons (`--script` printing `{"wakeAgent": false}`) cut costs to near zero on quiet days.

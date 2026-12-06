@@ -5,8 +5,21 @@ STATE = "/root/mailpilot/processed.txt"
 env = dict(os.environ); env["RUST_LOG"] = "error"
 out = subprocess.run(["himalaya", "envelope", "list", "-f", "INBOX", "-o", "json", "--page-size", "60"],
                      capture_output=True, text=True, env=env, timeout=90)
+ALERT = "/root/mailpilot/.login-alert"
 if out.returncode != 0:
-    raise SystemExit("himalaya failed: " + out.stderr[-300:])
+    import time as _t
+    auth = "credentials" in out.stderr.lower() or "authenticat" in out.stderr.lower()
+    last = os.path.getmtime(ALERT) if os.path.exists(ALERT) else 0
+    if _t.time() - last > 12 * 3600:
+        open(ALERT, "w").write(out.stderr[-500:])
+        print("MAILPILOT HEALTH ALERT: Gmail login failed (" + ("invalid app password" if auth else "connection error") + "). "
+              "Do not triage. Send the owner ONE short message: MailPilot can't read Gmail since the app password stopped working; "
+              "he should create a new Gmail app password (or ask to have it recreated), and nothing in the inbox is being watched until then.")
+    else:
+        print(json.dumps({"wakeAgent": False}))
+    raise SystemExit
+if os.path.exists(ALERT):
+    os.remove(ALERT)
 envs = json.loads(out.stdout or "[]")
 first_run = not os.path.exists(STATE)
 seen = set() if first_run else set(open(STATE).read().split())
